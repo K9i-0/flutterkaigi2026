@@ -139,7 +139,7 @@ class IslandGame {
       );
     }
     final ocean = Node(name: 'Coastal water', mesh: Mesh(geometry, water!))
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..layers = 2;
     if (!legacyWater && planarEnabled) {
       reflector = PlanarReflectorComponent(resolutionScale: .35, layerMask: 1);

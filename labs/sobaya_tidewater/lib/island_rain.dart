@@ -10,7 +10,7 @@ import 'island_world.dart';
 class IslandRain {
   IslandRain(this.scene, this.world, this.material) {
     node = Node(name: 'Local rainfall')
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..layers = 8;
     scene.add(node);
   }

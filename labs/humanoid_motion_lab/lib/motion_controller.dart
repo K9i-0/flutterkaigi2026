@@ -164,7 +164,7 @@ class MotionController extends ChangeNotifier {
     scene.add(
       Node()
         ..addComponent(InstancedMeshComponent(lines))
-        ..castsShadows = false,
+        ..shadowCastingMode = ShadowCastingMode.off,
     );
     scene.add(actors);
     ready = true;

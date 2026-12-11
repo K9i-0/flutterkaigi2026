@@ -1,4 +1,7 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'package:flutter_scene/scene.dart';
 import 'package:vector_math/vector_math.dart';
@@ -16,16 +19,7 @@ class VrmAvatar {
   static Future<VrmAvatar> fromBytes(Uint8List bytes) async {
     final document = VrmDocument.fromGlbBytes(bytes);
     final root = await Node.fromGlbBytes(bytes);
-    final nodes = <int, Node>{};
-    void visit(Node node) {
-      final source = node.getComponent<GltfSourceComponent>();
-      if (source != null) nodes[source.nodeIndex] = node;
-      for (final child in node.children) {
-        visit(child);
-      }
-    }
-
-    visit(root);
+    final nodes = mapSourceNodes(document, root);
     final avatar = VrmAvatar._(
       root: root,
       document: document,
@@ -33,6 +27,34 @@ class VrmAvatar {
     );
     avatar._captureHumanoidRestPose();
     return avatar;
+  }
+
+  /// Maps glTF source node indices to the engine nodes imported from them.
+  ///
+  /// flutter_scene builds one [Node] per glTF node and keeps the default
+  /// scene's root order and every node's child order, so walking both trees
+  /// together recovers the source index of each engine node.
+  @visibleForTesting
+  static Map<int, Node> mapSourceNodes(VrmDocument document, Node root) {
+    final nodes = <int, Node>{};
+    void visit(int sourceIndex, Node node) {
+      if (nodes.containsKey(sourceIndex)) return;
+      nodes[sourceIndex] = node;
+      final sourceChildren = sourceIndex < document.nodeChildren.length
+          ? document.nodeChildren[sourceIndex]
+          : const <int>[];
+      final count = math.min(sourceChildren.length, node.children.length);
+      for (var i = 0; i < count; i++) {
+        visit(sourceChildren[i], node.children[i]);
+      }
+    }
+
+    final roots = document.sceneRootNodes;
+    final rootCount = math.min(roots.length, root.children.length);
+    for (var i = 0; i < rootCount; i++) {
+      visit(roots[i], root.children[i]);
+    }
+    return nodes;
   }
 
   final Node root;
@@ -95,44 +117,25 @@ class VrmAvatar {
   }
 
   void _applyExpressions() {
-    final controllerWeights = <MorphTargetController, List<double>>{};
+    final nodeWeights = <Node, List<double>>{};
 
     for (final node in _nodesBySourceIndex.values) {
-      final mesh = node.mesh;
-      if (mesh == null) continue;
-      for (final primitive in mesh.primitives) {
-        final controller = primitive.geometry.morphTargets;
-        if (controller != null) {
-          controllerWeights[controller] = List<double>.filled(
-            controller.targetCount,
-            0.0,
-          );
-        }
-      }
+      final count = node.morphTargetCount;
+      if (count > 0) nodeWeights[node] = List<double>.filled(count, 0.0);
     }
 
     for (final active in _expressionWeights.entries) {
       if (active.value == 0.0) continue;
       final expression = document.expressions[active.key]!;
       for (final bind in expression.morphTargetBinds) {
-        final node = _nodesBySourceIndex[bind.node];
-        final mesh = node?.mesh;
-        if (mesh == null) continue;
-        for (final primitive in mesh.primitives) {
-          final controller = primitive.geometry.morphTargets;
-          final weights = controllerWeights[controller];
-          if (controller == null ||
-              weights == null ||
-              bind.index >= weights.length) {
-            continue;
-          }
-          weights[bind.index] += bind.weight * active.value;
-        }
+        final weights = nodeWeights[_nodesBySourceIndex[bind.node]];
+        if (weights == null || bind.index >= weights.length) continue;
+        weights[bind.index] += bind.weight * active.value;
       }
     }
 
-    for (final entry in controllerWeights.entries) {
-      entry.key.setWeights(entry.value);
+    for (final entry in nodeWeights.entries) {
+      entry.key.setMorphWeights(entry.value);
     }
   }
 }

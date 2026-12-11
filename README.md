@@ -36,7 +36,7 @@ iPhone 18 Pro／iOS 27シミュレーターの標準録画で収録し、2622×1
 - **3Dギャラリー。** キャラクターや落下物を回転・拡大し、アニメーションを鑑賞。街を探索したり、協賛看板を眺めたりできます。
 - **中身を触れる設定画面。** 画質やゲームバランスを調整でき、TASモードでは100点になる入力の自動再生を実演できます。TASの結果はランキングに残りません。
 
-描画は [Flutter Sceneのfork](https://github.com/K9i-0/flutter_scene)、ゲームの進行・判定はDart、画面UIはFlutterで実装しています。GLBのキャラクターと街をビルドフックで変換し、Flutter GPUで描画します。
+描画は [Flutter Scene](https://pub.dev/packages/flutter_scene)（pub.devの0.24.6）、ゲームの進行・判定はDart、画面UIはFlutterで実装しています。GLBのキャラクターと街をビルドフックで変換し、Flutter GPUで描画します。
 
 詳しい仕様・自動操作・開発記録は [app/README.md](app/README.md)、性能の測定結果・考察・改善の履歴は [パフォーマンスの記録](app/PERFORMANCE.md) を参照してください。紹介映像はdebugビルドの収録で、実機性能のベンチマークではありません。
 

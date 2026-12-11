@@ -409,11 +409,10 @@ class _HazardGamePageState extends State<HazardGamePage> {
                             enabled: tickScene,
                             child: SceneView(
                               game.scene,
-                              maxFramesPerSecond: game.settings.frameRateLimit
+                              maxFrameRate: game.settings.frameRateLimit
                                   .toDouble(),
-                              onFrameRendered: () => game.sceneRenderCount++,
-                              // SceneView 0.23 uses SingleTickerProviderStateMixin.
-                              // Keep its ticker alive and mute it through TickerMode.
+                              // Keep SceneView's ticker alive and mute it
+                              // through TickerMode.
                               cameraBuilder: (_) {
                                 final camera = game.camera();
                                 game.lighting.prepareCamera(
@@ -436,6 +435,9 @@ class _HazardGamePageState extends State<HazardGamePage> {
                               },
                               onTick: (elapsed, delta) {
                                 game.renderedTicks++;
+                                // maxFrameRate skips onTick and the repaint
+                                // together, so each tick is one scene render.
+                                game.sceneRenderCount++;
                                 final step = resetSceneClock
                                     ? 0.0
                                     : delta.clamp(0.0, .05);

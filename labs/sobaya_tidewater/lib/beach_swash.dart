@@ -63,7 +63,7 @@ class BeachSwash {
     );
     scene.add(
       Node(name: 'Beach swash', mesh: Mesh(g, material))
-        ..castsShadows = false
+        ..shadowCastingMode = ShadowCastingMode.off
         ..layers = 16,
     );
     triangles += idx.length ~/ 3;

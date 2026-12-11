@@ -42,7 +42,7 @@ class ContactShadows {
       mesh.addInstance(vm.Matrix4.diagonal3Values(.00001, .00001, .00001));
     }
     node = Node()
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..addComponent(InstancedMeshComponent(mesh));
   }
   late final InstancedMesh mesh;

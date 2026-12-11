@@ -167,7 +167,7 @@ class LabController extends ChangeNotifier {
       Node()
         ..addComponent(InstancedMeshComponent(grid))
         ..shadowStatic = true
-        ..castsShadows = false,
+        ..shadowCastingMode = ShadowCastingMode.off,
     );
     if (mode == LabMode.movement) {
       final blockMat = material(.19, .24, .24), trim = material(.76, .49, .17);
@@ -202,7 +202,7 @@ class LabController extends ChangeNotifier {
             ),
           )
           ..position = vm.Vector3(0, .002, 0)
-          ..castsShadows = false,
+          ..shadowCastingMode = ShadowCastingMode.off,
       );
     }
     if (showCollision) {
@@ -218,7 +218,7 @@ class LabController extends ChangeNotifier {
             ),
           )
           ..position = vm.Vector3(0, .012, 0)
-          ..castsShadows = false,
+          ..shadowCastingMode = ShadowCastingMode.off,
       );
     }
   }

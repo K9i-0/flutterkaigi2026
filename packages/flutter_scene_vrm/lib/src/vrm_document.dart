@@ -11,6 +11,8 @@ class VrmDocument {
     required this.hasMToon,
     required this.hasSpringBone,
     required this.hasNodeConstraint,
+    this.nodeChildren = const [],
+    this.sceneRootNodes = const [],
   });
 
   factory VrmDocument.fromGlbBytes(Uint8List bytes) {
@@ -57,6 +59,8 @@ class VrmDocument {
 
     final materials = _list(json['materials']);
     final nodes = _list(json['nodes']);
+    final scenes = _list(json['scenes']);
+    final sceneIndex = json['scene'] as int? ?? (scenes.isEmpty ? null : 0);
     return VrmDocument(
       meta: VrmMeta(
         name: meta['name'] as String? ?? 'Unnamed VRM',
@@ -76,6 +80,17 @@ class VrmDocument {
         (node) =>
             _map(_map(node)['extensions']).containsKey('VRMC_node_constraint'),
       ),
+      nodeChildren: List.unmodifiable([
+        for (final node in nodes)
+          List<int>.unmodifiable(
+            _list(_map(node)['children']).whereType<int>(),
+          ),
+      ]),
+      sceneRootNodes: sceneIndex == null || sceneIndex >= scenes.length
+          ? const []
+          : List.unmodifiable(
+              _list(_map(scenes[sceneIndex])['nodes']).whereType<int>(),
+            ),
     );
   }
 
@@ -85,6 +100,12 @@ class VrmDocument {
   final bool hasMToon;
   final bool hasSpringBone;
   final bool hasNodeConstraint;
+
+  /// glTF `nodes[i].children`, indexed by source node.
+  final List<List<int>> nodeChildren;
+
+  /// Root node indices of the default glTF scene, in source order.
+  final List<int> sceneRootNodes;
 }
 
 class VrmMeta {

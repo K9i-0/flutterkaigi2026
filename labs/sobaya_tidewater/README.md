@@ -5,7 +5,7 @@ Tidewaterの島をFlutterへ移す最初の検証アプリ。現在は島・村�
 ## 実装方針
 
 - Flutter **3.47.2 stable**（ルートmise設定）。Flutter GPU / SDK / Impellerは無改修。
-- Flutter Sceneは既存fork [K9i-0/flutter_scene](https://github.com/K9i-0/flutter_scene) の `93d420be938213d19744723f8f6bb56be301187d` をGit依存として固定。今回fork本体への追加パッチは不要だった。
+- Flutter Sceneはpub.devの `^0.24.6`（2026-12-11まで既存fork `93d420be938213d19744723f8f6bb56be301187d` をGit依存として固定していた。そのコミットは0.24.6に含まれる）。
 - 島固有の描画はアプリの `.fmat`。今後エンジン共通機能が必要になった場合はFlutter Scene forkのみ拡張する。Compute API追加や独自Flutter SDK配布は行わない。
 - 通常操作は一人称。将来、会話・イベントで操作キャラクターを映す。モデルは既存採用正本を共有する予定で、現在は未導入。
 

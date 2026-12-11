@@ -5,7 +5,7 @@ FlutterだけでVRMアバターを描画し、カメラ由来の顔情報で動�
 ```text
 Flutter UI + Camera / Vision・ML Kit / Marionette MCP
   -> flutter_scene_vrm (VRM解釈・表情・Humanoid駆動)
-    -> K9i-0/flutter_scene fork (glTF morph targets + rendering)
+    -> flutter_scene 0.24.6 (glTF morph targets + rendering)
 ```
 
 ## 検証済み
@@ -111,8 +111,10 @@ macOSがContinuity Cameraとして認識するiPhoneも「使用カメラ」か�
 ## 依存バージョン確認（2026-09-08）
 
 共通SDKは `.mise.toml` のFlutter 3.47.2 / Dart 3.13.2（最新stable）。
-公式flutter_sceneの最新公開版は0.23.0だが、この検証室と
-`packages/flutter_scene_vrm` は `GltfSourceComponent` /
-`MorphTargetController` に依存するため、`vrm-runtime-support` の最新コミット
-`8d340138f80d1fb5d09d163f62ab836be9379e2e`（0.22.2ベース）を維持する。
-公式版への切り替えには、元glTFノード番号の対応とノード単位のモーフAPIへの移行・描画検証が必要。
+2026-12-11に、この検証室と `packages/flutter_scene_vrm` をpub.devの
+`flutter_scene: ^0.24.6` へ切り替えた。それまではforkの
+`8d340138f80d1fb5d09d163f62ab836be9379e2e`（0.22.2ベース）の
+`GltfSourceComponent` / `MorphTargetController` に依存していた。元glTFノード番号は
+glTFとエンジンのノード木を突き合わせて求め、表情は `Node.setMorphWeights` で適用する。
+同じ変更を入れた flutter_scene_extensions の vrm_playground（macOS）で表情の反映を確認した。
+この検証室の実機描画は未確認。

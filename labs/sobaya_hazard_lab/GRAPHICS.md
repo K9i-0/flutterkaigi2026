@@ -120,4 +120,4 @@ iPhone 16 Pro / iOS 26.6.2、profile、村8体追跡、高画質85%、60 fps上�
 
 - [Flutterのprofile計測](https://docs.flutter.dev/perf/ui-performance)は実機・profile modeの利用を説明する。
 - [DevTools Performance](https://docs.flutter.dev/tools/devtools/performance)でUI／Rasterの担当処理とフレームの内訳を確認できる。
-- [Flutter Scene公式リポジトリ](https://github.com/bdero/flutter_scene)にIBL、GI、SMAA／TAA、インスタンシング、LODの対応が記載されている。このプロジェクトは既存パッチを含む`vendor/flutter_scene` 0.23.0に固定し、APIと描画ターゲットの再確保は同梱ソースでも確認した。
+- [Flutter Scene公式リポジトリ](https://github.com/bdero/flutter_scene)にIBL、GI、SMAA／TAA、インスタンシング、LODの対応が記載されている。このプロジェクトは2026-12-11までパッチ付きの`vendor/flutter_scene` 0.23.0に固定していた。現在はpub.devの0.24.6を使う。

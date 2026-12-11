@@ -242,7 +242,9 @@ class IslandNature {
                 e.key.$3 == 'trunk' ? bark : material,
               ),
             )
-            ..castsShadows = e.key.$3 != 'grass'
+            ..shadowCastingMode = e.key.$3 != 'grass'
+                ? ShadowCastingMode.on
+                : ShadowCastingMode.off
             ..shadowStatic = false;
       scene.add(node);
       _nodes.add((node, e.key.$1 * 48 + 24.0, e.key.$2 * 48 + 24.0, e.key.$3));

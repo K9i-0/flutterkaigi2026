@@ -562,11 +562,11 @@ class HazardGameController extends ChangeNotifier {
     scene.add(shotgun);
     final mat = UnlitMaterial()..baseColorFactor = vm.Vector4(1, .82, .4, 1);
     impact = Node(mesh: Mesh(SphereGeometry(radius: .065), mat))
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..visible = false;
     scene.add(impact);
     muzzle = Node(mesh: Mesh(SphereGeometry(radius: .045), mat))
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..visible = false;
     scene.add(muzzle);
     _resetNodes();
@@ -1031,7 +1031,7 @@ class HazardGameController extends ChangeNotifier {
           CuboidGeometry(size),
           UnlitMaterial()..baseColorFactor = color,
         ),
-      )..castsShadows = false;
+      )..shadowCastingMode = ShadowCastingMode.off;
       scene.add(n);
       return n;
     }
@@ -1055,7 +1055,7 @@ class HazardGameController extends ChangeNotifier {
               ),
             )
             ..position = vm.Vector3(0, 0, -.075 - (1.2 - ring.$1) * .04)
-            ..castsShadows = false,
+            ..shadowCastingMode = ShadowCastingMode.off,
         );
       }
       trainingTarget!.add(
@@ -1066,7 +1066,7 @@ class HazardGameController extends ChangeNotifier {
             ),
           )
           ..position = vm.Vector3(0, -1.05, .05)
-          ..castsShadows = false,
+          ..shadowCastingMode = ShadowCastingMode.off,
       );
     }
     trainingTarget!
@@ -1104,7 +1104,7 @@ class HazardGameController extends ChangeNotifier {
                 ),
               )
               ..position = vm.Vector3(0, .027, -.18 + i * .08)
-              ..castsShadows = false,
+              ..shadowCastingMode = ShadowCastingMode.off,
           );
         }
         return n;

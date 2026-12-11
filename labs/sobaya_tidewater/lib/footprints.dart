@@ -59,7 +59,7 @@ class Footprints {
       components: 1,
     );
     final node = Node(name: 'Sand footprint', mesh: Mesh(geometry, material))
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..layers = 4;
     scene.add(node);
     marks.add((node, time));

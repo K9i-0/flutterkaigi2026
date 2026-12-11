@@ -2,8 +2,8 @@
 
 The VRM-specific half of the validation architecture:
 
-1. The `K9i-0/flutter_scene` fork owns generic glTF morph targets and
-   source-node IDs.
+1. Flutter Scene (hosted `^0.24.6`) owns generic glTF import, GPU morph
+   targets, and rendering.
 2. This package parses `VRMC_vrm`, maps preset/custom expressions to generic
    morph targets, and exposes `VrmAvatar.setExpression`.
 

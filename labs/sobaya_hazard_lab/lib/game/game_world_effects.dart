@@ -51,7 +51,7 @@ class HazardSpriteBatch {
       ..blendMode = smoke ? SpriteBlendMode.alpha : SpriteBlendMode.additive
       ..cameraNearFade = .35;
     node = Node(mesh: Mesh(geometry, material))
-      ..castsShadows = false
+      ..shadowCastingMode = ShadowCastingMode.off
       ..visible = false;
   }
   static Texture2D? _softTexture, _flameTexture;

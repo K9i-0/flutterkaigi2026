@@ -104,7 +104,7 @@ class IslandAtmosphere extends ChangeNotifier {
           (c['yMax'] as num).toDouble() - .08,
           (c['z'] as num).toDouble(),
         )
-        ..castsShadows = false;
+        ..shadowCastingMode = ShadowCastingMode.off;
       n.addComponent(PointLightComponent(light));
       scene.add(n);
     }
