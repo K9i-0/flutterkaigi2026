@@ -2,7 +2,7 @@
 
 # そば屋ハザード
 
-**Flutter Sceneをpub.devの0.24.6へ移行（2026-12-11）。** パッチ付き `vendor/flutter_scene` 0.23.0 を削除した。旧パッチ4件の扱い: ①骨格なしモーフの `bind` 修正は本家に取り込み済み。②フレーム上限は本家の `SceneView.maxFrameRate` に置き換え、Scene描画回数（`sceneRenderCount`）は `onTick` で数える（描画を省いた更新では `onTick` も呼ばれない）。本家に `onFrameRendered` はない。③停止中の重み0クリップの評価を省く最適化は本家になく、失われた。④骨格ありTAA velocityの二重変換修正は、本家で velocity pass が書き直されており効いているか未確認。これらのパッチを確かめていたテスト3件は削除した。解析・テスト（443件）は通過。ジョッキの液面、口のモーフ、3倍ボスのTAAの見た目は実機で未確認。
+**Flutter Sceneをpub.devの0.24.6へ移行（2026-12-11）。** パッチ付き `vendor/flutter_scene` 0.23.0 を削除した。旧パッチ4件の扱い: ①骨格なしモーフの `bind` 修正は本家に取り込み済み。②フレーム上限は本家の `SceneView.maxFrameRate` に置き換え、Scene描画回数（`sceneRenderCount`）は `onTick` で数える（描画を省いた更新では `onTick` も呼ばれない）。本家に `onFrameRendered` はないため、`madogiwa.deviceDiagnostics` やベンチマークの描画回数はゲーム更新回数（`renderedTicks`）と同じ値になり、静止中の再描画は数えない（[GRAPHICS.md](GRAPHICS.md) の「別に返す」は成り立たなくなった）。③停止中の重み0クリップの評価を省く最適化は本家になく、失われた。④骨格ありTAA velocityの二重変換修正は、本家で velocity pass が書き直されており効いているか未確認。これらのパッチを確かめていたテスト3件は削除した。解析・テスト（443件）は通過。ジョッキの液面、口のモーフ、3倍ボスのTAAの見た目は実機で未確認。
 
 **3Dモデルを軽量化（2026-09-19）。** そば屋の顔・手・動作を維持し、頭部の剛体パーツを整理して三角形を約19.9万→12.7万（36.1%減）。福ギュンは形状・画像画素を変えずGLBを可逆圧縮・整理。全127クリップ、口パク、ジョッキ追従を保持した。[モデルと再生成](../../assets/3d/hazard_adopted/optimized_20260919/README.md)／[Mac本編・画像比較の検証](qa/model-optimization-20260919.json)。GLB容量削減とゲームの展開データ量は別。FPS・発熱改善率は未測定で、旧配布ZIP・iPhoneインストール済みアプリは未更新。
 
