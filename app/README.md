@@ -31,7 +31,7 @@ mise exec -- flutter build apk --debug
 mise exec -- flutter build ios --simulator --debug --no-codesign
 ```
 
-Flutter 3.50.3 / Dart 3.14.3。Flutter Sceneはpub.devの `^0.24.6`（2026-12-11にforkの固定コミット `2606511` から切り替え。そのforkの変更は本家に取り込み済み）。`hook/build.dart` がGLBから実行用シーンを生成する。iOSはFlutter GPUを有効化し、横向きのみをInfo.plistへ指定。AndroidもDart側で横固定。
+Flutter 3.50.4 / Dart 3.14.4。Flutter Sceneはpub.devの `^0.24.6`（2026-12-11にforkの固定コミット `2606511` から切り替え。そのforkの変更は本家に取り込み済み）。`hook/build.dart` がGLBから実行用シーンを生成する。iOSはFlutter GPUを有効化し、横向きのみをInfo.plistへ指定。AndroidもDart側で横固定。
 
 `tool/build_labels.py`（Pillow）→ `tool/build_cans.py`（Blender）の順で仮ラベルと缶を再生成する。正典缶の元画像は変更しない。
 

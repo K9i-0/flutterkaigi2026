@@ -82,7 +82,7 @@ mise exec -- flutter run -d macos
 
 性能比較は`mise exec -- flutter run -d macos --profile`で起動する。
 
-- Flutter **3.50.3** / Dart **3.14.3** / flutter_scene **0.24.6**（pub.dev、lockfileあり。2026-12-11にvendorの0.23.0から移行）。
+- Flutter **3.50.4** / Dart **3.14.4** / flutter_scene **0.24.6**（pub.dev、lockfileあり。2026-12-11にvendorの0.23.0から移行）。
 - ルート`.mise.toml`を現在のglobalにそろえた。global設定自体は変更していない。
 - `.mcp.json`と`.codex/config.toml`も3.47.2。Dart MCPはこの版でアプリ起動ツールが既定無効のため`--enable=flutter_app_lifecycle`を追加。接続済みMCPは再接続から新設定になる。
 - macOSの実描画を検証。iOS／Android／Webの雛形もあるが実機互換性・性能は未検証。nativeのFlutter GPU有効化設定を同梱。

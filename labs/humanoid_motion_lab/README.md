@@ -12,7 +12,7 @@ mise exec -- flutter pub get
 mise exec -- flutter run -d macos
 ```
 
-Flutter 3.50.3 / Dart 3.14.3。Flutter Sceneはpub.devの0.24.6（2026-12-11までゲームと同じvendorの0.23.0を参照していた）。初回の4K素材変換には数分かかる。
+Flutter 3.50.4 / Dart 3.14.4。Flutter Sceneはpub.devの0.24.6（2026-12-11までゲームと同じvendorの0.23.0を参照していた）。初回の4K素材変換には数分かかる。
 
 ## 比較
 
