@@ -169,15 +169,9 @@ mise exec -- flutter run --enable-flutter-gpu
 
 ## Dart MCP / Marionette MCP
 
-ルートの`.mcp.json`と`.codex/config.toml`は、どちらのMCPも必ず
-Flutter 3.47.2のDartを経由して起動します。Marionetteのグローバル実行ファイルが
-別バージョンのDartで作られていても、Kernel snapshotの互換エラーを避けられます。
-
-初回だけMarionette MCP bridgeをFlutter 3.47.2で有効化します。
-
-```bash
-mise exec flutter@3.47.2 -- dart pub global activate marionette_mcp
-```
+ルートの`.mcp.json`と`.codex/config.toml`は、どちらのMCPも固定したFlutterのDartを
+経由して起動します。Marionette MCPは`dart run marionette_mcp@<版>`で起動するため、
+グローバルへのインストールは不要です。
 
 ネイティブdebugビルドは`MarionetteBinding`を初期化し、次の専用extensionを登録します。
 

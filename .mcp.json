@@ -8,10 +8,8 @@
         "flutter@3.50.4",
         "--",
         "dart",
-        "pub",
-        "global",
         "run",
-        "marionette_mcp:marionette_mcp"
+        "marionette_mcp@1.0.0"
       ]
     },
     "dart-mcp": {

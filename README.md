@@ -73,11 +73,7 @@ mise exec -- flutter test
 python3 tool/audit_stage_asset.py
 ```
 
-UIの自動操作はDart MCPとMarionette MCP（[.mcp.json](.mcp.json)）を使用します。Marionetteはアプリ側と同じ版が必要です。
-
-```sh
-mise exec -- dart pub global activate marionette_mcp 0.7.0
-```
+UIの自動操作はDart MCPとMarionette MCP（[.mcp.json](.mcp.json)）を使用します。Marionetteはアプリ側（`marionette_flutter`）と同じ版が必要です。版は`.mcp.json`と`.codex/config.toml`の`marionette_mcp@<版>`で固定していて、グローバルへのインストールは不要です。
 
 `madogiwa.inspectCatch` で状態を取得し、`madogiwa.catchAction` で選択・開始・時間送り・撮影デモなどを操作できます。[引数の一覧](app/README.md#自動操作と撮影)
 
