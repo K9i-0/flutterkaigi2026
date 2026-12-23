@@ -22,10 +22,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_scene/scene.dart' show SceneView;
 import 'package:marionette_flutter/marionette_flutter.dart';
+import 'package:marionette_material/marionette_material.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 import 'catch_game.dart';
-import 'marionette_material_ui.dart';
 import 'character.dart';
 import 'selection_screen.dart';
 import 'catch_scene.dart';
@@ -38,7 +38,9 @@ const gold = brandBlue, cream = brandInk, ink = Colors.white;
 final appLang = ValueNotifier(AppLang.ja);
 void main() async {
   if (!kReleaseMode) {
-    MarionetteBinding.ensureInitialized(marionetteMaterialUiConfiguration);
+    MarionetteBinding.ensureInitialized(
+      const MarionetteConfiguration().withMaterialUi(),
+    );
   } else {
     WidgetsFlutterBinding.ensureInitialized();
   }

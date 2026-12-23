@@ -14,7 +14,7 @@ dependencies:
   audioplayers: ^6.8.1
   sensors_plus: ^7.1.1
   shared_preferences: ^2.5.3
-  marionette_flutter: ^1.0.0
+  marionette_flutter: ^1.1.0
   hooks: ^2.0.2
 dev_dependencies:
   flutter_test:

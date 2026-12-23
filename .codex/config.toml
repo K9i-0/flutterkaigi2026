@@ -8,7 +8,7 @@ args = [
   "--",
   "dart",
   "run",
-  "marionette_mcp@1.0.0",
+  "marionette_mcp@1.1.0",
 ]
 enabled_tools = [
   "connect",
